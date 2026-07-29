@@ -46,6 +46,7 @@ class Cursor:
 			sys.stdout.write("\033[?25h")
 		else:
 			sys.stdout.write("\033[?25l")
+			
 class Terminal:
 	@staticmethod
 	def clearScr() -> None:
