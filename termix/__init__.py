@@ -21,9 +21,12 @@ type AnsiEscSeqCode = str
 type Position = tuple[int, int]
 
 class Cursor:
-	def __init__(self, x:int | None=1, y:int | None=1) -> None:
+	def __init__(self, x:int | None=0, y:int | None=0) -> None:
 		self._x_axis = x
 		self._y_axis = y
+
+		if self._x_axis < 0 or self._y_axis < 0:
+			raise _exceptions.PositionNegativeError((self._x_axis, self._y_axis))
 
 	def go(self) -> None:
 		"""
@@ -158,7 +161,7 @@ class Ansi:
 
 class Text:
 	def __init__(self, text:str,
-		x:int | None=1, y:int | None=1,
+		x:int | None=0, y:int | None=0,
 		graphicModes: GraphicRendition | None=None,
 		textColor: RGB | None=(255, 255, 255),
 		bg_Color: RGB | None=None) -> None:
