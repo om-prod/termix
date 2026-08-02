@@ -16,9 +16,3 @@ class NewLineError(Exception):
 		super().__init__("""
 ==================================================================
 [NEWLINE-ERROR] Cannot have New-Line Escape Code in Text (Easy fix but screw fixing it myself, fix it yourself)""")
-
-class PositionNegativeError(Exception):
-	def __init__(self, pos: tuple[int, int])-> None:
-		super().__init__(f"""
-==================================================================
-[POSITION-ERROR] {pos}, contains negative numbers. Failed to parse.""")
